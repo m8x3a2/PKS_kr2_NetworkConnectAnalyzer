@@ -1,0 +1,162 @@
+<Window x:Class="NetworkConnectionAnalyzer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Анализатор сетевых подключений"
+        Height="600" Width="1280"
+        MinHeight="500" MinWidth="900">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" MinHeight="200"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="180"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top section: Interface list + Interface info -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Network interfaces list -->
+            <GroupBox Grid.Column="0" Header="Сетевые интерфейсы" Margin="0,0,5,0">
+                <ListBox x:Name="InterfaceListBox"
+                         SelectionChanged="InterfaceListBox_SelectionChanged"/>
+            </GroupBox>
+
+            <!-- Interface info -->
+            <GroupBox Grid.Column="1" Header="Информация об интерфейсе" Margin="5,0,0,0">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="IP-адрес:" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="TxtIpAddress" Margin="0,4"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Маска подсети:" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="TxtSubnetMask" Margin="0,4"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="MAC-адрес:" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TxtMacAddress" Margin="0,4"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Состояние:" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TxtStatus" Margin="0,4"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Скорость (Мбит/с):" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TxtSpeed" Margin="0,4"/>
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Тип интерфейса:" FontWeight="Bold" Margin="0,4"/>
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="TxtType" Margin="0,4"/>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <!-- Separator -->
+        <GridSplitter Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Margin="0,2"/>
+
+        <!-- Bottom section: URL analysis -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <GroupBox Grid.Row="0" Header="Анализ URL / URI" Margin="0,0,0,5">
+                <Grid Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                        <TextBlock Text="Введите URL:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBox x:Name="TxtUrl" Width="400" Margin="0,0,5,0"/>
+                        <Button Content="Разобрать URL" Click="BtnParse_Click" Margin="0,0,5,0" Padding="5,2"/>
+                        <Button Content="Ping" Click="BtnPing_Click" Margin="0,0,5,0" Padding="5,2"/>
+                        <Button Content="DNS" Click="BtnDns_Click" Padding="5,2"/>
+                    </StackPanel>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- URL components -->
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Тип адреса:" FontWeight="Bold" Width="160"/>
+                                <TextBlock x:Name="TxtAddrType"/>
+                            </StackPanel>
+                            <TextBlock Text="Компоненты URL:" FontWeight="Bold" Margin="0,4,0,2"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Схема:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtScheme"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Хост:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtHost"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Порт:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtPort"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Путь:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtPath"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Параметры запроса:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtQuery"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                <TextBlock Text="Фрагмент:" Width="160" Margin="10,0,0,0"/>
+                                <TextBlock x:Name="TxtFragment"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Results/logs + URL history -->
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,5,0">
+                                <TextBlock Text="Результаты / логи:" FontWeight="Bold" Margin="0,0,0,2"/>
+                                <TextBox x:Name="TxtLog" Height="100" IsReadOnly="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         HorizontalScrollBarVisibility="Auto"
+                                         TextWrapping="NoWrap"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="5,0,0,0">
+                                <TextBlock Text="История URL:" FontWeight="Bold" Margin="0,0,0,2"/>
+                                <TextBox x:Name="TxtHistory" Height="100" IsReadOnly="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         HorizontalScrollBarVisibility="Auto"
+                                         TextWrapping="NoWrap"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
